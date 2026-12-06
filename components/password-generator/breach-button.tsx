@@ -60,7 +60,11 @@ export function BreachIconButton({ text }: { text: string }) {
   )
 }
 
-/** Shorter visible text for the labelled button; the full label is still announced. */
+/**
+ * Shorter visible text for the labelled button. It is also the button's
+ * accessible name, so voice-control users can say what they see (WCAG 2.5.3);
+ * the full wording is in the title.
+ */
 function shortBreachLabel(state: BreachState): string {
   if (state.status === 'idle') return 'Check breaches'
   if (state.status === 'checking') return 'Checking…'
@@ -83,7 +87,6 @@ export function BreachLabelButton({ text }: { text: string }) {
       )}
       onClick={check}
       aria-busy={state.status === 'checking'}
-      aria-label={label}
       title={label}
     >
       <BreachIcon state={state} className="shrink-0" />

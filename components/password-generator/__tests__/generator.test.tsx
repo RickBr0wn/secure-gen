@@ -78,8 +78,8 @@ describe('PasswordGenerator', () => {
 
   it('leaves out a character type when its pill is turned off', async () => {
     const user = await renderGenerator()
-    await user.click(screen.getByRole('button', { name: 'Numbers' }))
-    expect(screen.getByRole('button', { name: 'Numbers' })).toHaveAttribute('aria-pressed', 'false')
+    await user.click(screen.getByRole('button', { name: '0-9 numbers' }))
+    expect(screen.getByRole('button', { name: '0-9 numbers' })).toHaveAttribute('aria-pressed', 'false')
     allTexts().forEach(text => expect(text).not.toMatch(/\d/))
   })
 
@@ -134,7 +134,7 @@ describe('PasswordGenerator', () => {
 
   it('shows a breach result, and resets it when the password changes', async () => {
     const user = await renderGenerator()
-    await user.click(within(mainCard()).getByRole('button', { name: 'Check for breaches' }))
+    await user.click(within(mainCard()).getByRole('button', { name: 'Check breaches' }))
     expect(await within(mainCard()).findByText('Not breached')).toBeInTheDocument()
 
     await act(() => user.click(regenerateButton()))
