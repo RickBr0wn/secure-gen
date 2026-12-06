@@ -14,10 +14,12 @@ export interface Strength {
 export const STRENGTH_LABELS = ['Very weak', 'Weak', 'Fair', 'Strong', 'Very strong'] as const
 
 /**
- * Guesses per second assumed for the crack time: an offline attack against
- * a slow password hash. This matches the figure zxcvbn reported before.
+ * Guesses per second assumed for the crack time: an offline attack by a GPU
+ * rig against a fast hash. This is deliberately pessimistic, and it is the
+ * same threat the score thresholds below are based on, so the label and the
+ * crack time never contradict each other.
  */
-export const GUESSES_PER_SECOND = 1e4
+export const GUESSES_PER_SECOND = 1e10
 
 // Minimum bits of entropy for scores 1 to 4.
 const SCORE_THRESHOLDS = [28, 36, 60, 80]

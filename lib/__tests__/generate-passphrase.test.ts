@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import generatePassphrase from '../generate-passphrase'
+import generatePassphrase, { WORDLIST_SIZE } from '../generate-passphrase'
+import words from '../../public/words.json'
 
 describe('generatePassphrase', () => {
   it('returns a string', () => {
@@ -115,8 +116,19 @@ describe('generatePassphrase', () => {
         const passphrase = generatePassphrase(4, '-', false, false)
         passphrase.split('-').forEach(word => firstLetters.add(word[0]))
       }
-      // With 599 words spread across 25 letters and 200*4=800 samples, expect >15 unique letters
+      // 800 samples from a list covering all 26 letters should hit well over 15 of them
       expect(firstLetters.size).toBeGreaterThan(15)
+    })
+  })
+
+  describe('wordlist', () => {
+    it('is the EFF large wordlist, minus its 4 hyphenated words', () => {
+      expect(WORDLIST_SIZE).toBe(7772)
+    })
+
+    it('has only unique, lowercase a-z words', () => {
+      expect(new Set(words).size).toBe(words.length)
+      words.forEach(word => expect(word).toMatch(/^[a-z]+$/))
     })
   })
 

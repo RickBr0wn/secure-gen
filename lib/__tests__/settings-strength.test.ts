@@ -107,6 +107,12 @@ describe('settingsStrength', () => {
     expect(strength.crackTime).toBe('centuries to crack')
   })
 
+  it('gives a 4-word passphrase an honest crack time of days, not centuries', () => {
+    const strength = settingsStrength(passphrase({ wordCount: 4, addNumber: false }))
+    expect(strength.label).toBe('Fair')
+    expect(strength.crackTime).toBe('days to crack')
+  })
+
   it('rates a short lowercase password as weak or worse', () => {
     const strength = settingsStrength(
       password({ length: 8, uppercase: false, numbers: false, symbols: false }),

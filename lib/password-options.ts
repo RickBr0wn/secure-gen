@@ -40,9 +40,9 @@ export const PRESETS: Record<Mode, Preset[]> = {
     { label: 'Max', values: { length: 32, symbols: true, uppercase: true, numbers: true, avoidAmbiguous: false } },
   ],
   passphrase: [
-    { label: '4 words', values: { wordCount: 4, separator: '-', capitalize: true, addNumber: false } },
+    { label: '5 words', values: { wordCount: 5, separator: '-', capitalize: true, addNumber: false } },
     { label: '6 words', values: { wordCount: 6, separator: '-', capitalize: true, addNumber: false } },
-    { label: 'With number', values: { wordCount: 4, separator: '-', capitalize: true, addNumber: true } },
+    { label: '5 + number', values: { wordCount: 5, separator: '-', capitalize: true, addNumber: true } },
   ],
 }
 
@@ -53,7 +53,8 @@ export const DEFAULT_OPTIONS: PasswordOptions = {
   numbers: true,
   symbols: true,
   avoidAmbiguous: false,
-  wordCount: 4,
+  // 5 words is the shortest EFF passphrase that rates Strong (~65 bits).
+  wordCount: 5,
   separator: '-',
   capitalize: true,
   addNumber: false,
