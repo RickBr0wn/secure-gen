@@ -25,6 +25,7 @@ const config = {
     extend: {
       fontFamily: {
         sans: ['var(--font-sans)', ...fontFamily.sans],
+        mono: ['var(--font-mono)', ...fontFamily.mono],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -60,6 +61,8 @@ const config = {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
+        digit: 'hsl(var(--digit))',
+        symbol: 'hsl(var(--symbol))',
       },
       borderRadius: {
         lg: 'var(--radius)',

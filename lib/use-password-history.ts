@@ -18,7 +18,9 @@ export function usePasswordHistory() {
   const [hydrated, setHydrated] = useState(false)
 
   useEffect(() => {
+    // Reading localStorage must wait until mount, so the server render matches.
     try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setEnabled(localStorage.getItem(ENABLED_KEY) === 'true')
       setHistory(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]'))
     } catch {

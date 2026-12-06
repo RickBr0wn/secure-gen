@@ -12,10 +12,10 @@ Cryptographically secure password and passphrase generator. Built with Next.js, 
 
 ### Password generation
 
-- Configurable length (8–32 characters)
-- Toggle special characters, capitals, and numbers independently
-- Exclude ambiguous characters (0/O, 1/l/I)
-- Uses `crypto.getRandomValues` — no `Math.random()`
+- Configurable length (8–64 characters), by slider or by typing the number
+- Toggle capitals, numbers and symbols independently with one-tap pills
+- Avoid look-alike characters (0/O, 1/l/I)
+- Uses `crypto.getRandomValues`, never `Math.random()`
 
 ### Passphrase generation
 
@@ -24,23 +24,23 @@ Cryptographically secure password and passphrase generator. Built with Next.js, 
 - Capitalize first letter of each word
 - Optionally append a random number
 
-### Batch output
+### Results
 
-- Generates 5 results at a time
-- **Pin individual rows** - locked rows survive Regenerate All
-- **Strength bar** - 5-segment visual indicator (Very Weak → Very Strong) powered by [zxcvbn](https://github.com/dropbox/zxcvbn)
-- **Crack time estimate** — shown per row (e.g. "centuries to crack")
-- **Composition stats** — character count, symbol count, capitals, numbers
+- **One main password** with a large Copy button, plus four alternatives
+- **Colour-coded characters**: digits in blue, symbols in amber, so passwords are easier to read and type
+- **Pin alternatives**: pinned rows survive Regenerate
+- **Strength of your settings**: a 5-segment meter, entropy in bits and an average crack time, updated as you change the settings
 
 ### Security tools
 
-- **HaveIBeenPwned check** — per-row k-anonymity breach lookup; only the first 5 hex chars of the SHA-1 hash are sent, the full password never leaves your device
-- **Opt-in history** — copies saved to `localStorage`, max 10 entries, disabled by default; masked by default with reveal toggle
+- **HaveIBeenPwned check**: on every password, using a k-anonymity lookup; only the first 5 hex chars of the SHA-1 hash are sent, the full password never leaves your device
+- **Opt-in history**: copies saved to `localStorage`, max 10 entries, disabled by default; masked by default with reveal toggle
 
 ### UX
 
-- **Quick presets** — Simple / Strong / Max for passwords; 4 words / 6 words / With number for passphrases
-- **Keyboard shortcut** — `Ctrl+G` / `Cmd+G` to regenerate
+- **Quick presets**: Simple / Strong / Max for passwords; 4 words / 6 words / With number for passphrases
+- **Keyboard shortcut**: press `R` to regenerate (ignored while typing in a field)
+- Settings beside the results on desktop; on phones the main password and Copy button come first
 - Dark / light / system theme
 - Copy to clipboard with inline confirmation
 
@@ -52,7 +52,6 @@ Cryptographically secure password and passphrase generator. Built with Next.js, 
 | ---------------- | ------------------------- |
 | Framework        | Next.js 16 (App Router)   |
 | UI               | shadcn/ui + Tailwind CSS  |
-| Forms            | React Hook Form + Zod     |
 | Strength scoring | zxcvbn                    |
 | Icons            | Lucide React              |
 | Testing          | Vitest + Testing Library  |
@@ -63,8 +62,8 @@ Cryptographically secure password and passphrase generator. Built with Next.js, 
 ## Getting started
 
 ```bash
-git clone https://github.com/RickBr0wn/secureGen.git
-cd secureGen
+git clone https://github.com/RickBr0wn/secure-gen.git
+cd secure-gen
 npm install
 npm run dev
 ```
@@ -85,15 +84,23 @@ npm run test:watch  # watch mode
 ```text
 app/                  # Next.js app router
 components/
+  site-header.tsx, site-footer.tsx
   password-generator/
-    generator.tsx     # main component — batch, presets, pin, HIBP
-    history-panel.tsx # collapsible history with masked reveal
-  ui/                 # shadcn/ui primitives
+    generator.tsx         # owns settings + results state, R shortcut
+    settings-panel.tsx    # mode, presets, length/words, pills, strength
+    result-card.tsx       # main password with Copy / Regenerate / breach check
+    alternatives-list.tsx # four alternatives with breach, pin and copy
+    breach-button.tsx     # HIBP check button (icon and labelled versions)
+    colored-password.tsx  # monospace password with coloured digits/symbols
+    history-panel.tsx     # opt-in, collapsible history with masked reveal
+  ui/                     # shadcn/ui primitives
 lib/
-  generate-password.ts    # crypto-secure password + zxcvbn scoring
-  generate-passphrase.ts  # wordlist-based passphrase + zxcvbn scoring
+  password-options.ts     # option types, defaults, presets
+  generate-password.ts    # crypto-secure password + charset builder
+  generate-passphrase.ts  # wordlist-based passphrase
+  settings-strength.ts    # entropy, strength score and crack time for settings
+  char-class.ts           # splits a password into letter/digit/symbol runs
   check-pwned.ts          # k-anonymity HaveIBeenPwned API client
-  composition-stats.ts    # character composition summary string
   use-password-history.ts # localStorage-backed history hook
   __tests__/              # Vitest unit tests
 public/
@@ -104,7 +111,7 @@ public/
 
 ## Privacy
 
-- Entirely client-side — no passwords are transmitted to any server
+- Entirely client-side: no passwords are transmitted to any server
 - History is opt-in and stored only in your browser's `localStorage`
 - HaveIBeenPwned checks use [k-anonymity](https://haveibeenpwned.com/API/v3#SearchingPwnedPasswordsByRange): only the first 5 characters of a SHA-1 hash are sent
 
@@ -112,10 +119,10 @@ public/
 
 ## Contributing
 
-Contributions are welcome — please read [CONTRIBUTIONS.md](CONTRIBUTIONS.md) before opening a pull request.
+Contributions are welcome. Please read [CONTRIBUTIONS.md](CONTRIBUTIONS.md) before opening a pull request.
 
 ---
 
 ## Licence
 
-MIT — see [LICENCE.md](LICENCE.md)
+MIT. See [LICENCE.md](LICENCE.md)

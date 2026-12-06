@@ -1,7 +1,8 @@
 import zxcvbn from 'zxcvbn'
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const words: string[] = require('../public/words.json') as string[]
+
+export const WORDLIST_SIZE = words.length
 
 export default function generatePassphrase(
   wordCount: number,

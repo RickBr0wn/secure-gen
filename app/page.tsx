@@ -1,17 +1,10 @@
 import PasswordGenerator from '~/components/password-generator/generator'
-import { Card } from '~/components/ui/card'
 
 export default function Home() {
   return (
-    <main>
-      <Card className="py-12 px-6 flex justify-center">
-        <PasswordGenerator />
-      </Card>
-    </main>
+    <div className="mx-auto w-full max-w-[1140px] px-4 py-5 sm:px-8 sm:py-8">
+      <h1 className="sr-only">SecureGen password generator</h1>
+      <PasswordGenerator />
+    </div>
   )
 }
-
-// Path: app/page.tsx
-// Created at: 16:00:15 - 11/03/2024
-// Language: Typescript
-// Framework: React/Next.js
