@@ -18,7 +18,7 @@ type Entry = Alternative
 
 let nextId = 0
 function newEntry(options: PasswordOptions): Entry {
-  const [text] =
+  const text =
     options.mode === 'password'
       ? generatePassword(options.length, options.symbols, options.uppercase, options.numbers, options.avoidAmbiguous)
       : generatePassphrase(options.wordCount, options.separator, options.capitalize, options.addNumber)

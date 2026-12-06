@@ -1,5 +1,3 @@
-import zxcvbn from 'zxcvbn'
-
 const LOWERCASE = 'abcdefghijklmnopqrstuvwxyz'
 const SPECIALS = '!@#$%^&*()_+-=[]{}|;:,.<>?'
 const CAPITALS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -34,7 +32,7 @@ export default function generatePassword(
   includeCapitals: boolean,
   includeNumerics: boolean,
   excludeAmbiguous: boolean = false,
-): [string, number, string] {
+): string {
   const charset = buildCharset({
     uppercase: includeCapitals,
     numbers: includeNumerics,
@@ -48,8 +46,5 @@ export default function generatePassword(
     password += charset[randomBytes[i] % charset.length]
   }
 
-  const result = zxcvbn(password)
-  const crackTime = String(result.crack_times_display.offline_slow_hashing_1e4_per_second)
-
-  return [password, result.score, crackTime]
+  return password
 }
