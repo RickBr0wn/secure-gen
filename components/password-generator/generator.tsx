@@ -1,12 +1,15 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import generatePassword from '~/lib/generate-password'
 import generatePassphrase from '~/lib/generate-passphrase'
 import { DEFAULT_OPTIONS, type PasswordOptions } from '~/lib/password-options'
 import { settingsStrength } from '~/lib/settings-strength'
 import { usePasswordHistory } from '~/lib/use-password-history'
+import { loadWordlist } from '~/lib/wordlist'
+import { useToast } from '../ui/use-toast'
 import { AlternativesList, type Alternative } from './alternatives-list'
+import { ClipboardSetting } from './clipboard-setting'
 import { HistorySection } from './history-panel'
 import { ResultCard } from './result-card'
 import { SettingsPanel } from './settings-panel'
@@ -16,18 +19,28 @@ const BATCH_SIZE = 5
 
 type Entry = Alternative
 
+/** The passphrase wordlist, or null until it has loaded. */
+type Words = readonly string[] | null
+
 let nextId = 0
-function newEntry(options: PasswordOptions): Entry {
-  const text =
-    options.mode === 'password'
-      ? generatePassword(options.length, options.symbols, options.uppercase, options.numbers, options.avoidAmbiguous)
-      : generatePassphrase(options.wordCount, options.separator, options.capitalize, options.addNumber)
+function newEntry(options: PasswordOptions, words: Words): Entry {
+  let text: string
+  if (options.mode === 'password') {
+    text = generatePassword(options.length, options.symbols, options.uppercase, options.numbers, options.avoidAmbiguous)
+  } else {
+    if (!words) throw new Error('Passphrase requested before the wordlist loaded')
+    text = generatePassphrase(words, options.wordCount, options.separator, options.capitalize, options.addNumber)
+  }
   return { id: String(nextId++), text, pinned: false }
 }
 
+function freshBatch(options: PasswordOptions, words: Words): Entry[] {
+  return Array.from({ length: BATCH_SIZE }, () => newEntry(options, words))
+}
+
 /** The main password is always replaced. Alternatives are replaced unless pinned. */
-function regenerateBatch(options: PasswordOptions, current: Entry[]): Entry[] {
-  return current.map((entry, i) => (i > 0 && entry.pinned ? entry : newEntry(options)))
+function regenerateBatch(options: PasswordOptions, words: Words, current: Entry[]): Entry[] {
+  return current.map((entry, i) => (i > 0 && entry.pinned ? entry : newEntry(options, words)))
 }
 
 function isTypingTarget(target: EventTarget | null): boolean {
@@ -40,23 +53,65 @@ export default function PasswordGenerator() {
   // Passwords are created in the browser only, after mount, so the server
   // never renders one and there is no hydration mismatch.
   const [entries, setEntries] = useState<Entry[] | null>(null)
+  const [words, setWords] = useState<Words>(null)
+  // The latest options, for when the wordlist finishes loading.
+  const optionsRef = useRef(DEFAULT_OPTIONS)
   const history = usePasswordHistory()
+  const { toast } = useToast()
   const strength = useMemo(() => settingsStrength(options), [options])
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setEntries(Array.from({ length: BATCH_SIZE }, () => newEntry(DEFAULT_OPTIONS)))
+    setEntries(freshBatch(DEFAULT_OPTIONS, null))
   }, [])
+
+  const applyOptions = (next: PasswordOptions) => {
+    optionsRef.current = next
+    setOptions(next)
+  }
+
+  /** Loads the wordlist on first use of passphrase mode, then fills in passphrases. */
+  const loadWords = () => {
+    loadWordlist()
+      .then(list => {
+        setWords(list)
+        const current = optionsRef.current
+        if (current.mode === 'passphrase') setEntries(freshBatch(current, list))
+      })
+      .catch(() => {
+        toast({
+          title: 'Could not load the passphrase wordlist',
+          description: 'Check your connection and try again.',
+          variant: 'destructive',
+        })
+        const fallback: PasswordOptions = { ...optionsRef.current, mode: 'password' }
+        applyOptions(fallback)
+        setEntries(freshBatch(fallback, null))
+      })
+  }
 
   const updateOptions = (patch: Partial<PasswordOptions>) => {
     const next = { ...options, ...patch }
-    setOptions(next)
-    setEntries(prev => (prev ? regenerateBatch(next, prev) : prev))
+    const modeChanged = next.mode !== options.mode
+    applyOptions(next)
+
+    if (next.mode === 'passphrase' && !words) {
+      // Show a placeholder until the wordlist arrives. Changes made meanwhile
+      // are picked up from optionsRef when it does.
+      if (modeChanged) {
+        setEntries(null)
+        loadWords()
+      }
+      return
+    }
+    // A new mode starts a fresh batch, so no pins carry over between modes.
+    setEntries(prev => (modeChanged || !prev ? freshBatch(next, words) : regenerateBatch(next, words, prev)))
   }
 
   const regenerate = useCallback(() => {
-    setEntries(prev => (prev ? regenerateBatch(options, prev) : prev))
-  }, [options])
+    if (options.mode === 'passphrase' && !words) return
+    setEntries(prev => (prev ? regenerateBatch(options, words, prev) : prev))
+  }, [options, words])
 
   const togglePin = (id: string) => {
     setEntries(prev => prev && prev.map(e => (e.id === id ? { ...e, pinned: !e.pinned } : e)))
@@ -97,7 +152,7 @@ export default function PasswordGenerator() {
         )}
       </div>
 
-      <div className="lg:col-start-2">
+      <div className="space-y-3 lg:col-start-2">
         {history.hydrated && (
           <HistorySection
             enabled={history.enabled}
@@ -106,6 +161,7 @@ export default function PasswordGenerator() {
             onClear={history.clear}
           />
         )}
+        <ClipboardSetting />
       </div>
     </div>
   )

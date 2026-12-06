@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest'
-import generatePassphrase, { WORDLIST_SIZE } from '../generate-passphrase'
+import generate from '../generate-passphrase'
+import { WORDLIST_SIZE } from '../wordlist'
 import words from '../../public/words.json'
+
+type Rest = Parameters<typeof generate> extends [unknown, ...infer R] ? R : never
+const generatePassphrase = (...args: Rest) => generate(words, ...args)
 
 describe('generatePassphrase', () => {
   it('returns a string', () => {
@@ -122,7 +126,8 @@ describe('generatePassphrase', () => {
   })
 
   describe('wordlist', () => {
-    it('is the EFF large wordlist, minus its 4 hyphenated words', () => {
+    it('matches WORDLIST_SIZE, the EFF large list minus its 4 hyphenated words', () => {
+      expect(words).toHaveLength(WORDLIST_SIZE)
       expect(WORDLIST_SIZE).toBe(7772)
     })
 

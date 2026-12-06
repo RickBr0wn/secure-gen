@@ -1,5 +1,5 @@
 import { buildCharset } from './generate-password'
-import { WORDLIST_SIZE } from './generate-passphrase'
+import { WORDLIST_SIZE } from './wordlist'
 import type { PasswordOptions } from './password-options'
 
 export type StrengthScore = 0 | 1 | 2 | 3 | 4

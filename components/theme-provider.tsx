@@ -1,14 +1,17 @@
 'use client'
 
 import * as React from 'react'
-import { ThemeProvider as NextThemesProvider } from 'next-themes'
-import { type ThemeProviderProps } from 'next-themes/dist/types'
+import { setNonce } from 'get-nonce'
+import { ThemeProvider as NextThemesProvider, type ThemeProviderProps } from 'next-themes'
 
-export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
-  return <NextThemesProvider {...props}>{children}</NextThemesProvider>
+export function ThemeProvider({ children, nonce, ...props }: ThemeProviderProps) {
+  // Radix menus lock scrolling with an injected <style> tag. The library that
+  // adds it reads its CSP nonce from get-nonce, so hand this request's nonce
+  // over before any menu can open.
+  if (nonce) setNonce(nonce)
+  return (
+    <NextThemesProvider nonce={nonce} {...props}>
+      {children}
+    </NextThemesProvider>
+  )
 }
-
-// Path: components/theme-provider.tsx
-// Created at: 16:06:48 - 11/03/2024
-// Language: Typescript
-// Framework: React/Next.js
