@@ -4,7 +4,16 @@ Cryptographically secure password and passphrase generator. Built with Next.js, 
 
 **Live:** [secure-gen-three.vercel.app](https://secure-gen-three.vercel.app)
 
-![SecureGen](public/screenshots/screenshot.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/screenshots/desktop-dark.png">
+  <img alt="SecureGen on desktop: the settings panel beside the main password and four alternatives" src="public/screenshots/desktop-light.png">
+</picture>
+
+<p align="center">
+  <img alt="SecureGen on a phone in password mode" src="public/screenshots/mobile-password.png" width="260">
+  &nbsp;&nbsp;
+  <img alt="SecureGen on a phone in passphrase mode" src="public/screenshots/mobile-passphrase.png" width="260">
+</p>
 
 ---
 
