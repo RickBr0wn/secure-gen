@@ -19,7 +19,7 @@ Cryptographically secure password and passphrase generator. Built with Next.js, 
 
 ### Passphrase generation
 
-- 3–10 words from a curated wordlist
+- 3–10 words from the [EFF large wordlist](https://www.eff.org/dice) (7,772 words, about 12.9 bits each)
 - Separator options: hyphen, dot, underscore, space, or none
 - Capitalize first letter of each word
 - Optionally append a random number
@@ -104,7 +104,7 @@ lib/
   use-password-history.ts # localStorage-backed history hook
   __tests__/              # Vitest unit tests
 public/
-  words.json          # curated wordlist (599 words)
+  words.json          # EFF large wordlist (7,772 words)
 ```
 
 ---
@@ -126,3 +126,5 @@ Contributions are welcome. Please read [CONTRIBUTIONS.md](CONTRIBUTIONS.md) befo
 ## Licence
 
 MIT. See [LICENCE.md](LICENCE.md)
+
+The passphrase wordlist is the [EFF large wordlist](https://www.eff.org/dice) by the Electronic Frontier Foundation, used under [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/). The four hyphenated entries were removed.
