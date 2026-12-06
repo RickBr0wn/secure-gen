@@ -30,7 +30,9 @@ function BreachIcon({ state, className }: { state: BreachState; className?: stri
 
 function resultTextClass(state: BreachState) {
   if (state.status !== 'done') return ''
-  return state.count > 0 ? 'text-destructive' : 'text-primary'
+  return state.count > 0
+    ? 'text-destructive hover:text-destructive'
+    : 'text-primary hover:text-primary'
 }
 
 /** Icon-only version for the alternative rows, with a tooltip. */
@@ -58,20 +60,34 @@ export function BreachIconButton({ text }: { text: string }) {
   )
 }
 
+/** Shorter visible text for the labelled button; the full label is still announced. */
+function shortBreachLabel(state: BreachState): string {
+  if (state.status === 'idle') return 'Check breaches'
+  if (state.status === 'checking') return 'Checking…'
+  if (state.status === 'error') return 'Check failed, retry'
+  return state.count > 0 ? `In ${state.count.toLocaleString()} breaches` : 'Not breached'
+}
+
 /** Labelled version for the main password card. */
 export function BreachLabelButton({ text }: { text: string }) {
   const { state, check } = useBreachCheck(text)
+  const label = breachLabel(state)
 
   return (
     <Button
       type="button"
       variant="outline"
-      className={cn('h-11 gap-2 bg-transparent px-4', resultTextClass(state))}
+      className={cn(
+        'h-auto min-h-11 gap-1.5 whitespace-normal bg-transparent px-2.5 py-2 leading-tight sm:gap-2 sm:px-4',
+        resultTextClass(state),
+      )}
       onClick={check}
       aria-busy={state.status === 'checking'}
+      aria-label={label}
+      title={label}
     >
-      <BreachIcon state={state} />
-      <span aria-live="polite">{breachLabel(state)}</span>
+      <BreachIcon state={state} className="shrink-0" />
+      <span aria-live="polite">{shortBreachLabel(state)}</span>
     </Button>
   )
 }
