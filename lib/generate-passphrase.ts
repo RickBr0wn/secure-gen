@@ -1,3 +1,5 @@
+import { randomInt, randomItem } from './random'
+
 const words: string[] = require('../public/words.json') as string[]
 
 export const WORDLIST_SIZE = words.length
@@ -8,16 +10,15 @@ export default function generatePassphrase(
   capitalize: boolean = false,
   addNumbers: boolean = false
 ): string {
-  const randomInts = crypto.getRandomValues(new Uint32Array(wordCount))
   const selectedWords: string[] = []
-  for (let i = 0; i < randomInts.length; i++) {
-    const word = words[randomInts[i] % words.length]
+  for (let i = 0; i < wordCount; i++) {
+    const word = randomItem(words)
     selectedWords.push(capitalize ? word.charAt(0).toUpperCase() + word.slice(1) : word)
   }
 
   let passphrase = selectedWords.join(separator)
   if (addNumbers) {
-    const num = crypto.getRandomValues(new Uint32Array(1))[0] % 100
+    const num = randomInt(100)
     passphrase += separator + num
   }
 

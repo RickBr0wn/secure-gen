@@ -1,3 +1,5 @@
+import { randomItem } from './random'
+
 const LOWERCASE = 'abcdefghijklmnopqrstuvwxyz'
 const SPECIALS = '!@#$%^&*()_+-=[]{}|;:,.<>?'
 const CAPITALS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -40,10 +42,9 @@ export default function generatePassword(
     avoidAmbiguous: excludeAmbiguous,
   })
 
-  const randomBytes = crypto.getRandomValues(new Uint32Array(length))
   let password = ''
   for (let i = 0; i < length; i++) {
-    password += charset[randomBytes[i] % charset.length]
+    password += randomItem(charset)
   }
 
   return password
