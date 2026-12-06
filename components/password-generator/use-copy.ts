@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { copyToClipboard } from '~/lib/clipboard'
 import { useToast } from '../ui/use-toast'
 
 const COPIED_DURATION_MS = 2000
@@ -15,7 +16,7 @@ export function useCopy(onCopied?: (text: string) => void) {
 
   const copy = async (text: string) => {
     try {
-      await navigator.clipboard.writeText(text)
+      await copyToClipboard(text)
       setCopied(true)
       onCopied?.(text)
       clearTimeout(timer.current)

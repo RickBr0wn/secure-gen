@@ -73,7 +73,7 @@ export function HistorySection({ enabled, entries, onToggle, onClear }: HistoryS
         onClick={onToggle}
         className="flex min-h-[52px] items-center justify-between gap-3 rounded-xl border border-dashed px-4 py-2.5 text-left text-[13px] text-muted-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
       >
-        <span>History is off. Turn it on to keep copied passwords on this device.</span>
+        <span>History is off. Turn it on to keep your last 10 copied passwords in this browser, unencrypted.</span>
         <span className="whitespace-nowrap font-medium text-foreground">Turn on</span>
       </button>
     )
@@ -98,6 +98,9 @@ export function HistorySection({ enabled, entries, onToggle, onClear }: HistoryS
 
       {open && (
         <div className="border-t px-4 pb-3">
+          <p className="pt-3 text-xs text-muted-foreground">
+            Saved unencrypted in this browser&apos;s storage. Anyone with access to this device can read them.
+          </p>
           {entries.length === 0 ? (
             <p className="py-4 text-center text-xs text-muted-foreground">
               No history yet. Copy a password to start.

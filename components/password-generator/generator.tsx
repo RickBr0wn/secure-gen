@@ -9,6 +9,7 @@ import { usePasswordHistory } from '~/lib/use-password-history'
 import { loadWordlist } from '~/lib/wordlist'
 import { useToast } from '../ui/use-toast'
 import { AlternativesList, type Alternative } from './alternatives-list'
+import { ClipboardSetting } from './clipboard-setting'
 import { HistorySection } from './history-panel'
 import { ResultCard } from './result-card'
 import { SettingsPanel } from './settings-panel'
@@ -151,7 +152,7 @@ export default function PasswordGenerator() {
         )}
       </div>
 
-      <div className="lg:col-start-2">
+      <div className="space-y-3 lg:col-start-2">
         {history.hydrated && (
           <HistorySection
             enabled={history.enabled}
@@ -160,6 +161,7 @@ export default function PasswordGenerator() {
             onClear={history.clear}
           />
         )}
+        <ClipboardSetting />
       </div>
     </div>
   )
