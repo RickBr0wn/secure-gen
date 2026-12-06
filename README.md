@@ -38,7 +38,7 @@ Cryptographically secure password and passphrase generator. Built with Next.js, 
 
 ### UX
 
-- **Quick presets**: Simple / Strong / Max for passwords; 4 words / 6 words / With number for passphrases
+- **Quick presets**: Simple / Strong / Max for passwords; 5 words / 6 words / 5 + number for passphrases (all rated Strong or better)
 - **Keyboard shortcut**: press `R` to regenerate (ignored while typing in a field)
 - Settings beside the results on desktop; on phones the main password and Copy button come first
 - Dark / light / system theme
