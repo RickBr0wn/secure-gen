@@ -1,14 +1,12 @@
 import { randomInt, randomItem } from './random'
 
-const words: string[] = require('../public/words.json') as string[]
-
-export const WORDLIST_SIZE = words.length
-
+/** Builds a passphrase from `words`, which comes from loadWordlist(). */
 export default function generatePassphrase(
+  words: readonly string[],
   wordCount: number,
   separator: string = '-',
   capitalize: boolean = false,
-  addNumbers: boolean = false
+  addNumbers: boolean = false,
 ): string {
   const selectedWords: string[] = []
   for (let i = 0; i < wordCount; i++) {
@@ -18,8 +16,7 @@ export default function generatePassphrase(
 
   let passphrase = selectedWords.join(separator)
   if (addNumbers) {
-    const num = randomInt(100)
-    passphrase += separator + num
+    passphrase += separator + randomInt(100)
   }
 
   return passphrase

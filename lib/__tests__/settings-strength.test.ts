@@ -5,7 +5,7 @@ import {
   scoreFromBits,
   settingsStrength,
 } from '../settings-strength'
-import { WORDLIST_SIZE } from '../generate-passphrase'
+import { WORDLIST_SIZE } from '../wordlist'
 import { DEFAULT_OPTIONS, type PasswordOptions } from '../password-options'
 
 const password = (overrides: Partial<PasswordOptions>): PasswordOptions => ({
