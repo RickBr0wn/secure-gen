@@ -19,9 +19,30 @@ const fontMono = JetBrains_Mono({
   variable: '--font-mono',
 })
 
+const description = 'Generate strong, cryptographically secure passwords and passphrases on your device'
+
+// Social preview URLs must be absolute. On Vercel this is the production
+// domain (also used by previews, so shared preview links still get an image).
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : 'http://localhost:3000'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'SecureGen',
-  description: 'Generate strong, cryptographically secure passwords and passphrases on your device',
+  description,
+  openGraph: {
+    title: 'SecureGen',
+    description,
+    url: '/',
+    siteName: 'SecureGen',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SecureGen',
+    description,
+  },
 }
 
 export default async function RootLayout({

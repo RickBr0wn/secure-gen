@@ -22,7 +22,7 @@ export const config = {
   // Pages only: static files, the wordlist and prefetches don't need a nonce.
   matcher: [
     {
-      source: '/((?!_next/static|_next/image|favicon.ico|icon.svg|words.json|screenshots/).*)',
+      source: '/((?!_next/static|_next/image|favicon.ico|icon.svg|opengraph-image|words.json|screenshots/).*)',
       missing: [
         { type: 'header', key: 'next-router-prefetch' },
         { type: 'header', key: 'purpose', value: 'prefetch' },
