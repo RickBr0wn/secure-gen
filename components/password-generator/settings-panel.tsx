@@ -181,10 +181,10 @@ export function SettingsPanel({ options, onChange, strength }: SettingsPanelProp
           <div className="flex flex-col gap-2.5">
             <span className="text-sm font-medium">Characters</span>
             <div className="grid grid-cols-4 gap-1.5">
-              <Pill pressed={options.uppercase} onClick={() => onChange({ uppercase: !options.uppercase })} label="Uppercase letters">
+              <Pill pressed={options.uppercase} onClick={() => onChange({ uppercase: !options.uppercase })} label="A-Z uppercase letters">
                 A-Z
               </Pill>
-              <Pill pressed={options.numbers} onClick={() => onChange({ numbers: !options.numbers })} label="Numbers">
+              <Pill pressed={options.numbers} onClick={() => onChange({ numbers: !options.numbers })} label="0-9 numbers">
                 0-9
               </Pill>
               <Pill pressed={options.symbols} onClick={() => onChange({ symbols: !options.symbols })} label="Symbols">
@@ -193,7 +193,7 @@ export function SettingsPanel({ options, onChange, strength }: SettingsPanelProp
               <Pill
                 pressed={options.avoidAmbiguous}
                 onClick={() => onChange({ avoidAmbiguous: !options.avoidAmbiguous })}
-                label="Avoid look-alike characters"
+                label="no 0O1lI look-alike characters"
               >
                 no 0O1lI
               </Pill>
