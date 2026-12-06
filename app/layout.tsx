@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { headers } from 'next/headers'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { cn } from '~/lib/utils'
@@ -23,11 +24,15 @@ export const metadata: Metadata = {
   description: 'Generate strong, cryptographically secure passwords and passphrases on your device',
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // Set per request by proxy.ts. Reading it also makes the page render per
+  // request, which a nonce needs.
+  const nonce = (await headers()).get('x-nonce') ?? undefined
+
   return (
     <html suppressHydrationWarning lang="en">
       <body
@@ -42,6 +47,7 @@ export default function RootLayout({
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
+          nonce={nonce}
         >
           <TooltipProvider>
             <SiteHeader />
