@@ -24,7 +24,7 @@ Cryptographically secure password and passphrase generator. Built with Next.js, 
 - Configurable length (8–64 characters), by slider or by typing the number
 - Toggle capitals, numbers and symbols independently with one-tap pills
 - Avoid look-alike characters (0/O, 1/l/I)
-- Uses `crypto.getRandomValues`, never `Math.random()`
+- Uses `crypto.getRandomValues`, never `Math.random()`, with rejection sampling so every character is exactly equally likely
 
 ### Passphrase generation
 
@@ -32,6 +32,7 @@ Cryptographically secure password and passphrase generator. Built with Next.js, 
 - Separator options: hyphen, dot, underscore, space, or none
 - Capitalize first letter of each word
 - Optionally append a random number
+- The wordlist downloads only the first time you open passphrase mode
 
 ### Results
 
@@ -43,7 +44,9 @@ Cryptographically secure password and passphrase generator. Built with Next.js, 
 ### Security tools
 
 - **HaveIBeenPwned check**: on every password, using a k-anonymity lookup; only the first 5 hex chars of the SHA-1 hash are sent, the full password never leaves your device
-- **Opt-in history**: copies saved to `localStorage`, max 10 entries, disabled by default; masked by default with reveal toggle
+- **Opt-in history**: copies saved to `localStorage`, max 10 entries, disabled by default; masked by default with reveal toggle. Stored unencrypted, and the app says so
+- **Clipboard auto-clear**: opt-in, empties the clipboard 30 seconds after copying
+- **Strict Content-Security-Policy**: only this request's scripts can run, and the page can only talk to itself and the HaveIBeenPwned API
 
 ### UX
 
@@ -102,16 +105,23 @@ components/
     breach-button.tsx     # HIBP check button (icon and labelled versions)
     colored-password.tsx  # monospace password with coloured digits/symbols
     history-panel.tsx     # opt-in, collapsible history with masked reveal
+    clipboard-setting.tsx # opt-in clipboard auto-clear switch
+    __tests__/            # component tests for the generator
   ui/                     # shadcn/ui primitives
 lib/
   password-options.ts     # option types, defaults, presets
+  random.ts               # unbiased secure random integers (rejection sampling)
   generate-password.ts    # crypto-secure password + charset builder
   generate-passphrase.ts  # wordlist-based passphrase
+  wordlist.ts             # loads the wordlist on first use; WORDLIST_SIZE
   settings-strength.ts    # entropy, strength score and crack time for settings
   char-class.ts           # splits a password into letter/digit/symbol runs
   check-pwned.ts          # k-anonymity HaveIBeenPwned API client
   use-password-history.ts # localStorage-backed history hook
+  clipboard.ts            # copy with optional auto-clear
+  csp.ts                  # Content-Security-Policy and security headers
   __tests__/              # Vitest unit tests
+proxy.ts              # per-request CSP nonce
 public/
   words.json          # EFF large wordlist (7,772 words)
 ```
