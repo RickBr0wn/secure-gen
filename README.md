@@ -62,8 +62,8 @@ Cryptographically secure password and passphrase generator. Built with Next.js, 
 ## Getting started
 
 ```bash
-git clone https://github.com/RickBr0wn/secureGen.git
-cd secureGen
+git clone https://github.com/RickBr0wn/secure-gen.git
+cd secure-gen
 npm install
 npm run dev
 ```

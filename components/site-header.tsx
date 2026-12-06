@@ -18,7 +18,7 @@ export function SiteHeader() {
           </span>
           <Button asChild variant="ghost" size="icon" className="h-11 w-11">
             <a
-              href="https://github.com/RickBr0wn/secureGen"
+              href="https://github.com/RickBr0wn/secure-gen"
               rel="noopener noreferrer"
               target="_blank"
               aria-label="Source code on GitHub"
