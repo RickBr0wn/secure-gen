@@ -1,5 +1,3 @@
-import zxcvbn from 'zxcvbn'
-
 const words: string[] = require('../public/words.json') as string[]
 
 export const WORDLIST_SIZE = words.length
@@ -9,7 +7,7 @@ export default function generatePassphrase(
   separator: string = '-',
   capitalize: boolean = false,
   addNumbers: boolean = false
-): [string, number, string] {
+): string {
   const randomInts = crypto.getRandomValues(new Uint32Array(wordCount))
   const selectedWords: string[] = []
   for (let i = 0; i < randomInts.length; i++) {
@@ -23,8 +21,5 @@ export default function generatePassphrase(
     passphrase += separator + num
   }
 
-  const result = zxcvbn(passphrase)
-  const crackTime = String(result.crack_times_display.offline_slow_hashing_1e4_per_second)
-
-  return [passphrase, result.score, crackTime]
+  return passphrase
 }

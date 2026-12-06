@@ -52,7 +52,7 @@ Cryptographically secure password and passphrase generator. Built with Next.js, 
 | ---------------- | ------------------------- |
 | Framework        | Next.js 16 (App Router)   |
 | UI               | shadcn/ui + Tailwind CSS  |
-| Strength scoring | zxcvbn                    |
+| Strength         | Entropy from the settings |
 | Icons            | Lucide React              |
 | Testing          | Vitest + Testing Library  |
 | Hosting          | Vercel                    |
