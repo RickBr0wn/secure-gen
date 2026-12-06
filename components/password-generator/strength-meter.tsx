@@ -33,7 +33,8 @@ export function StrengthMeter({ strength }: { strength: Strength }) {
         ))}
       </div>
       <span className="text-xs text-muted-foreground">
-        Strength of these settings. Updates as you change them.
+        Strength of these settings. Crack time is the average for an offline attack at 10 billion
+        guesses a second.
       </span>
     </div>
   )

@@ -29,7 +29,7 @@ Cryptographically secure password and passphrase generator. Built with Next.js, 
 - **One main password** with a large Copy button, plus four alternatives
 - **Colour-coded characters**: digits in blue, symbols in amber, so passwords are easier to read and type
 - **Pin alternatives**: pinned rows survive Regenerate
-- **Strength of your settings**: a 5-segment meter, entropy in bits and an average crack time, updated as you change the settings
+- **Strength of your settings**: a 5-segment meter, entropy in bits and an average crack time, updated as you change the settings. Crack times assume an offline attack at 10 billion guesses a second, so they are deliberately pessimistic
 
 ### Security tools
 
