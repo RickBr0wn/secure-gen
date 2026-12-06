@@ -1,20 +1,26 @@
 import type { Metadata } from 'next'
-import { Inter as FontSans } from 'next/font/google'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { cn } from '~/lib/utils'
 import { ThemeProvider } from '~/components/theme-provider'
-import NavBar from '~/components/nav/nav-bar'
+import { SiteHeader } from '~/components/site-header'
+import { SiteFooter } from '~/components/site-footer'
 import { Toaster } from '~/components/ui/toaster'
 import { TooltipProvider } from '~/components/ui/tooltip'
 
-const fontSans = FontSans({
+const fontSans = Inter({
   subsets: ['latin'],
   variable: '--font-sans',
 })
 
+const fontMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+})
+
 export const metadata: Metadata = {
   title: 'SecureGen',
-  description: 'Generate strong, cryptographically secure passwords',
+  description: 'Generate strong, cryptographically secure passwords and passphrases on your device',
 }
 
 export default function RootLayout({
@@ -26,8 +32,9 @@ export default function RootLayout({
     <html suppressHydrationWarning lang="en">
       <body
         className={cn(
-          'min-h-screen bg-background font-sans antialiased',
-          fontSans.variable
+          'flex min-h-screen flex-col bg-background font-sans antialiased',
+          fontSans.variable,
+          fontMono.variable,
         )}
       >
         <ThemeProvider
@@ -37,8 +44,9 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <TooltipProvider>
-            <NavBar />
-            <div className="container mt-10">{children}</div>
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
             <Toaster />
           </TooltipProvider>
         </ThemeProvider>
@@ -46,4 +54,3 @@ export default function RootLayout({
     </html>
   )
 }
-
